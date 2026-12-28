@@ -17,7 +17,7 @@ ADMIN_PASSWORD=changeme node server.ts   # Node >= 22.18
 | Env | Default | |
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | — (required) | admin board password |
-| `SLOT_CAPACITY` | `6` | seats per slot |
+| `SLOT_CAPACITY` | `20` | seats per slot |
 | `DATA_DIR` | `./data` | where `signups.json` lives |
 | `PORT` | `8080` | |
 

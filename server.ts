@@ -7,7 +7,7 @@ type Signup = { id: string; slot: number; name: string; contact: string; created
 
 const PORT = Number(process.env.PORT ?? 8080);
 const DATA_DIR = process.env.DATA_DIR ?? "./data";
-const CAPACITY = Number(process.env.SLOT_CAPACITY ?? 6);
+const CAPACITY = Number(process.env.SLOT_CAPACITY ?? 20);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "";
 const SLOTS: readonly number[] = [11, 12, 13, 14, 15, 16, 17, 18, 19]; // 1h courses, 11:00–20:00
 const DB_FILE = join(DATA_DIR, "signups.json");
