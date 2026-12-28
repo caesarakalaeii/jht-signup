@@ -1,0 +1,64 @@
+/* 40C3 "Model Citizens" palette + fonts, from the official styleguide (CC0). */
+@font-face { font-family: "Jersey 10"; src: url(/fonts/jersey-10-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Hack"; src: url(/fonts/Hack-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hack"; src: url(/fonts/Hack-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --dark: #031202;
+  --neutral: #dfeed5;
+  --primary: #75b54b;
+  --teal: #13aea3;
+  --pink: #eb5d9d;
+  --orange: #f28931;
+  --deep: #3b5831;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--dark); color: var(--neutral); font: 16px/1.5 "Hack", monospace; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+a { color: var(--teal); }
+
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.logo { width: 56px; height: auto; }
+.kicker { margin: 0; color: var(--primary); font-size: 14px; letter-spacing: .05em; }
+h1, h2, legend, button { font-family: "Jersey 10", "Hack", monospace; font-weight: 400; }
+h1 { margin: 0; font-size: 56px; line-height: 1; color: var(--neutral); }
+h2 { margin: 0 0 8px; font-size: 30px; color: var(--primary); }
+
+.intro { margin: 0 0 24px; }
+.en { color: color-mix(in srgb, var(--neutral) 65%, transparent); }
+.foot { margin-top: 24px; font-size: 14px; }
+
+fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+legend { font-size: 30px; color: var(--primary); margin-bottom: 8px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.slot { display: flex; flex-direction: column; padding: 12px 14px; border: 2px solid var(--deep); cursor: pointer; position: relative; }
+.slot input { position: absolute; opacity: 0; }
+.slot .time { font-weight: 700; }
+.slot .free { font-size: 13px; color: var(--primary); }
+.slot:hover { border-color: var(--primary); }
+.slot:has(input:checked) { background: var(--primary); border-color: var(--primary); color: var(--dark); }
+.slot:has(input:checked) .free { color: var(--dark); }
+.slot:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+.slot.full { opacity: .45; cursor: not-allowed; }
+.slot.full .free { color: var(--pink); }
+
+.field { display: block; margin-bottom: 16px; }
+.field input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; color: var(--neutral); background: transparent; border: 2px solid var(--deep); }
+.field input:focus { outline: none; border-color: var(--primary); }
+
+button { font-size: 28px; padding: 6px 28px; background: var(--primary); color: var(--dark); border: 0; cursor: pointer; }
+button:hover { background: var(--neutral); }
+button.small { font-family: "Hack", monospace; font-size: 14px; padding: 2px 8px; background: transparent; color: var(--pink); border: 1px solid var(--pink); }
+
+.msg { padding: 12px 14px; border-left: 4px solid; }
+.msg.ok { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 15%, transparent); }
+.msg.err { border-color: var(--pink); background: color-mix(in srgb, var(--pink) 15%, transparent); }
+
+.card { border: 2px solid var(--deep); padding: 14px; margin-bottom: 12px; overflow-x: auto; }
+.count { color: var(--neutral); font-size: 22px; }
+.empty { margin: 0; color: color-mix(in srgb, var(--neutral) 55%, transparent); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--deep); }
+th { color: var(--primary); font-weight: 400; }
+td form { margin: 0; }
